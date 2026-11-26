@@ -1,56 +1,43 @@
 # EduPay 🎓
 
-**Transparent school fee payments on Stellar — because no child should be sent home over a payment that was already made.**
+**Transparent, installment-based fee payments on Stellar — because no one should be turned away over a payment that was already made.**
 
 ---
 
 ## The Problem
 
-Every school term, the same thing happens across thousands of Nigerian households.
+Most people who pay school or tuition fees don't pay the full amount in one go. They pay in installments — a transfer here, cash through a relative there, a mobile payment next week. On the receiving end, whoever is tracking those payments — a school bursar, a program coordinator, a small training academy — is usually doing it by hand: a notebook, a spreadsheet, a WhatsApp or SMS thread.
 
-A parent scrapes together ₦15,000 and sends it to an aunt who passes it to the school's bursar. The bursar writes it in a notebook. Two weeks later, the parent sends another ₦10,000 — this time directly via mobile transfer. A month into term, the school sends the child home. "Your fees are not complete." The parent has receipts. The school has a different number. Nobody can agree on what was paid, when, or by whom.
+That system breaks down constantly. A payment gets missed in the notebook. A parent has a transfer receipt the school never recorded. A student is told their fees aren't complete when, from their side, they are. Nobody can agree on what was paid, when, or by whom — because there's no single record both sides can see.
 
-The child sits at home for three days while the adults argue.
+This isn't specific to one country or one type of institution. It happens anywhere installment-based fee payment exists and the only ledger is someone's memory: private schools, bootcamps, vocational training programs, community education initiatives, anywhere fees are paid in pieces rather than all at once.
 
-This isn't an edge case. It's the default experience for millions of families who cannot pay school fees in one lump sum — which is most families. Nigeria has over 30 million students in private primary and secondary schools. The majority of their parents pay in installments. And the system that tracks those installments is a bursar's notebook, a WhatsApp thread, or nothing at all.
-
-**The problem isn't that people aren't paying. The problem is that there is no shared source of truth.**
-
----
-
-## Why Existing Solutions Don't Work
-
-Banks have transfer records, but they're on the parent's side only — the school can't see them. School management software exists, but it requires manual entry by staff who are already overwhelmed. WhatsApp payment confirmations get deleted. Paper receipts get lost. And none of these solutions work for the parent who sent money through three different people over six weeks.
-
-What's missing is a payment record that both sides see, neither side can alter, and no one has to manually maintain.
+**The problem isn't that people aren't paying. The problem is that there's no shared source of truth.**
 
 ---
 
 ## The Solution
 
-EduPay is a lightweight web app that turns every school fee payment into an on-chain Stellar transaction — permanent, timestamped, and visible to both parent and school in real time.
+EduPay turns every fee payment into an on-chain Stellar transaction — permanent, timestamped, and visible to both the payer and the receiving institution in real time.
 
-1. A school registers and creates a student roster with term fee targets
-2. A parent links to their child's profile with a unique student code
-3. The parent pays any amount, anytime — ₦500 today, ₦5,000 next week — via USDC or XLM on Stellar
-4. Both parent and school see the same live balance: total paid, amount remaining, full payment history
-5. When the term fee is complete, the student's status updates automatically
+1. An institution registers and creates a student/participant roster with fee targets.
+2. A parent or learner links to their profile using a unique code.
+3. They pay any amount, anytime — a little today, more next week — via USDC or XLM on Stellar.
+4. Both sides see the same live balance: total paid, amount remaining, full payment history.
+5. When the fee target is reached, the record updates automatically — no manual reconciliation.
 
-**No manual reconciliation. No disputes. No child sent home over a payment that was already made.**
+No NFTs. No complex escrow. No governance tokens. Just a transparent ledger replacing the notebook.
 
 ---
 
-## Why This Only Works on Stellar
+## Why Stellar
 
-Stellar isn't a design choice here — it's what makes the core idea possible.
+- **Fees are negligible** (~$0.0007 per transaction) — critical when payments are sent in small, frequent installments.
+- **Fast finality** (3–5 seconds) means payers get instant confirmation.
+- **USDC on Stellar** provides a stable payment option without local currency volatility risk.
+- **Stellar's account model** maps naturally to a per-student fee wallet — each student or participant gets a dedicated Stellar account that tracks their payment history independent of any one app.
 
-- **Fees of ~$0.0007 per transaction** mean parents can send ₦500 installments without losing money to charges
-- **3–5 second finality** gives parents instant confirmation every time they pay
-- **Immutable transaction history** means neither side can alter the record — the ledger is the receipt
-- **USDC on Stellar** gives schools a stable, dollar-pegged balance without naira volatility risk
-- **Stellar account per student** means the payment history is tied to the student, not the app — it outlives any software
-
-A parent who pays school fees seven times across a term ends up with seven on-chain receipts, automatically aggregated, permanently accessible. No bank can offer this at this cost. No management software offers this transparency. Only a public blockchain makes the record truly neutral.
+A payer who sends several installments over a term ends up with several on-chain receipts, automatically aggregated and permanently accessible. No bank statement or management software offers that at this cost or with this neutrality — only a public ledger does.
 
 ---
 
@@ -58,29 +45,28 @@ A parent who pays school fees seven times across a term ends up with seven on-ch
 
 | Feature | Description |
 |---|---|
-| **Student Fee Wallet** | Each student has a dedicated Stellar account. All payments flow to it. |
-| **Partial Payments** | Parents send any amount at any time. Every transaction is recorded on-chain. |
-| **Live Balance Dashboard** | Both parent and school see the same real-time balance — no disputes possible. |
-| **Full Payment History** | Timestamped record of every payment, visible to both parties forever. |
-| **Auto-Clearance** | Student status updates automatically when term fee reaches 100%. |
-| **School Admin Panel** | Manage roster, set term amounts, view all student balances at once. |
-| **Parent Portal** | Simple mobile-friendly view: paid, remaining, last payment date. |
+| Fee Wallet | Each student/participant has a dedicated Stellar account. All payments flow to it. |
+| Partial Payments | Payers send any amount at any time. Every transaction is recorded on-chain. |
+| Live Balance Dashboard | Both payer and institution see the same real-time balance — no disputes. |
+| Payment History | Full timestamped history of every payment, visible to both parties. |
+| Clearance Notification | Automatic status update when the fee target is reached. |
+| Admin Panel | Institutions manage their roster, set fee targets, and view all balances in one place. |
+| Payer Portal | A simple view: how much paid, how much left, when the last payment landed. |
 
 ---
 
-## How It Works
+## How It Works (Technical Flow)
 
 ```
-Parent → EduPay App → Stellar Payment (USDC/XLM) → Student Fee Wallet
-                                                               ↓
-                                           Horizon API streams the transaction
-                                                               ↓
-                                           School dashboard updates in real time
-                                                               ↓
-                                           Balance == Term Fee? → Auto-clear student
+Payer → EduPay App → Stellar Payment (USDC/XLM) → Fee Wallet
+                                                        ↓
+                                     Institution dashboard updates in real time
+                                     (via Stellar Horizon event stream)
+                                                        ↓
+                                     Balance == Fee target? → Auto-clear record
 ```
 
-Each student's fee wallet is a Stellar account. The school is the destination. EduPay listens to Stellar's Horizon event stream and updates balances automatically — no staff input required.
+Each fee wallet is a Stellar account created by EduPay. The receiving institution is the destination. EduPay listens to the Horizon API's payment stream and updates balances automatically — no manual reconciliation needed.
 
 ---
 
@@ -88,12 +74,12 @@ Each student's fee wallet is a Stellar account. The school is the destination. E
 
 | Layer | Technology |
 |---|---|
-| **Blockchain** | Stellar (Horizon API, Stellar SDK) |
-| **Payments** | USDC on Stellar, XLM |
-| **Smart Contracts** | Soroban (fee lock logic) |
-| **Frontend** | TypeScript + React |
-| **Backend** | Node.js + Stellar SDK |
-| **Database** | PostgreSQL (off-chain metadata) |
+| Blockchain | Stellar (Horizon API, Stellar SDK) |
+| Payments | USDC on Stellar, XLM |
+| Smart Contracts | Soroban (optional: for fee-locking logic, not required for MVP) |
+| Frontend | TypeScript + React |
+| Backend | Node.js + Stellar SDK |
+| Database | SQLite for the MVP (off-chain metadata), with a documented path to PostgreSQL at scale |
 
 ---
 
@@ -101,84 +87,72 @@ Each student's fee wallet is a Stellar account. The school is the destination. E
 
 ```
 edupay/
-├── contracts/           # Soroban contracts (fee lock logic)
-├── frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   │   ├── ParentPortal.tsx
-│   │   │   ├── SchoolDashboard.tsx
-│   │   │   └── StudentProfile.tsx
-│   │   └── components/
-├── backend/
-│   ├── src/
-│   │   ├── stellar/     # Horizon integration, account creation, payment watching
-│   │   └── routes/
-├── docs/
+├── contracts/          # Optional Soroban contracts (fee lock logic)
+├── frontend/           # React app — payer portal + institution admin panel
+│   └── src/
+│       ├── components/
+│       ├── data/
+│       └── styles/
+├── backend/            # Node.js API — Stellar account management + event listening
+│   └── src/
+│       ├── stellar/    # Horizon integration, account creation, payment watching
+│       └── routes/     # REST API for frontend
+├── docs/               # Architecture notes, setup guide
 └── README.md
 ```
 
 ---
 
-## Roadmap
+## Current Status
 
 - [x] Project concept and architecture
-- [x] Landing page deployed
-- [ ] Student fee wallet creation (Stellar account per student)
-- [ ] Parent payment flow via Stellar SDK
+- [x] Landing page
+- [ ] Student/participant fee wallet creation (Stellar testnet)
+- [ ] Payment flow via Stellar SDK
 - [ ] Horizon payment stream listener
-- [ ] Parent portal UI
-- [ ] School admin dashboard
+- [ ] Payer portal UI
+- [ ] Institution admin dashboard
 - [ ] Auto-clearance logic
 - [ ] Testnet end-to-end demo
-- [ ] Naira on-ramp integration
-- [ ] SMS payment notifications
+- [ ] Local-currency on-ramp integrations
+- [ ] Payment notifications (SMS/email)
+
+See [architecture.md](./architecture.md) for the full technical breakdown and [docs/setup.md](./docs/setup.md) for setup notes.
 
 ---
 
 ## Quick Start
-
-### Frontend
 
 ```bash
 npm install
 npm run dev
 ```
 
-The landing page lives in `frontend/` and is ready to deploy as a static frontend.
-
-### Current Scope
-
-This setup focuses on:
-
-- Project structure and documentation
-- A deployable React + TypeScript landing page
-- Architecture guidance for future backend and Stellar work
-
-The backend API, parent portal, school dashboard, and optional Soroban contracts are documented but intentionally left as the next implementation steps.
+The landing page lives in `frontend/` and is deployable as a static frontend.
 
 ---
 
-## Target Users
+## Who This Is For
 
-- **Parents** in Nigerian primary and secondary schools who pay fees in installments
-- **Private schools and academies** (50–500 students) that want to eliminate bursar disputes
-- **Vocational and coding bootcamps** (like Semicolon, AltSchool) with monthly payment plans
+EduPay isn't built for one country or one type of school. It's for anyone collecting installment-based fees who wants a shared, disputeless record of what's been paid — private schools and academies, vocational and coding bootcamps, community training programs, anywhere fees come in pieces instead of all at once.
 
 ---
 
 ## Why This Matters
 
-Nigeria has over 30 million students in primary and secondary schools. The vast majority of their parents cannot pay full term fees upfront. The current system — notebooks, WhatsApp messages, and memory — creates unnecessary conflict and puts children at risk of being turned away.
+Hundreds of millions of students worldwide pay fees in installments through systems — notebooks, spreadsheets, chat threads — that create unnecessary disputes and put learners at risk of being turned away over payments that were already made.
 
-EduPay doesn't ask anyone to understand blockchain. Parents just see: *"You've paid ₦45,000 of ₦75,000 this term."* Schools just see: *"38 of 120 students are fully cleared."*
+EduPay doesn't ask anyone to understand blockchain. Payers just see: *"You've paid 450 of 750 this term."* Institutions just see: *"38 of 120 are fully cleared."*
 
-**The blockchain is the backend. The value is the transparency.**
+The blockchain is the backend. The value is the transparency.
 
 ---
 
 ## Contributing
 
-This project is part of the Stellar Wave Program on Drips. Contributions are welcome — check the Issues tab for open tasks tagged `good-first-issue`, `frontend`, `backend`, and `stellar-integration`.
+EduPay is an independent open-source project built on Stellar. It has been submitted for funding consideration through programs such as the [Drips Wave Program](https://drips.network/wave/stellar), but it isn't owned by or limited to any single program — anyone is free to use, fork, or build on it for any Stellar-based installment payment use case.
+
+Contributions are welcome — check the Issues tab for open tasks tagged `good-first-issue`, `frontend`, `backend`, and `stellar-integration`. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a PR.
 
 ---
 
@@ -188,4 +162,4 @@ MIT License — see [LICENSE](./LICENSE) for details.
 
 ---
 
-*Built on [Stellar](https://stellar.org) · Part of the [Drips Wave Program](https://drips.network/wave/stellar)*
+*Built on [Stellar](https://stellar.org)*
