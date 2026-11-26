@@ -2,9 +2,9 @@
 
 ## Purpose
 
-EduPay solves a critical problem: there is no shared source of truth for school fee payments in Nigeria. Parents pay in installments through relatives, mobile transfers, or cash. Schools track this in notebooks. Records get lost. Children get sent home over payments already made.
+EduPay solves a critical problem: there is no shared source of truth for installment-based fee payments. Parents and learners pay through relatives, mobile transfers, or cash, in pieces rather than all at once. The receiving institution tracks this by hand — a notebook, a spreadsheet, a chat thread. Records get lost. People get turned away over payments already made. This happens everywhere installment fee payment exists, not in any one country.
 
-EduPay creates a payment record that both sides see, neither side can alter, and no one has to manually maintain. The product goal is simple: every student has a transparent running balance backed by Stellar's immutable ledger.
+EduPay creates a payment record that both sides see, neither side can alter, and no one has to manually maintain. The product goal is simple: every student or participant has a transparent running balance backed by Stellar's immutable ledger.
 
 ## System Layers
 
@@ -25,33 +25,33 @@ The backend will be a Node.js service responsible for:
 - unique student code generation and parent linking
 - Stellar account creation per student wallet
 - listening to Horizon payment events
-- syncing off-chain metadata and computed balances to PostgreSQL
+- syncing off-chain metadata and computed balances to the database
 - exposing REST endpoints for the frontend
 
 ### 3. Stellar Integration
 
 Stellar isn't a design choice here — it's what makes the core idea possible.
 
-- **Fees of ~$0.0007 per transaction** mean parents can send ₦500 installments without losing money to charges
-- **3–5 second finality** gives parents instant confirmation every time they pay
+- **Fees of ~$0.0007 per transaction** mean payers can send small installments without losing money to charges
+- **3–5 second finality** gives payers instant confirmation every time they pay
 - **Immutable transaction history** means neither side can alter the record — the ledger is the receipt
-- **USDC on Stellar** gives schools a stable, dollar-pegged balance without naira volatility risk
+- **USDC on Stellar** gives institutions a stable balance without local currency volatility risk
 - **Stellar account per student** means the payment history is tied to the student, not the app
 
-Each student is represented by a dedicated Stellar fee wallet. Parents pay with XLM or USDC. The backend watches Horizon payment streams and reconciles each incoming transfer against student records. Clearance logic updates the student status automatically when paid amount reaches the configured term fee.
+Each student is represented by a dedicated Stellar fee wallet. Payers pay with XLM or USDC. The backend watches Horizon payment streams and reconciles each incoming transfer against student records. Clearance logic updates the student status automatically when the paid amount reaches the configured fee target.
 
 ### 4. Data Layer
 
-PostgreSQL stores application metadata that should not live on-chain:
+The database stores application metadata that should not live on-chain:
 
-- schools
-- students
-- parent link records
+- schools/institutions
+- students/participants
+- parent or payer link records
 - fee plans
 - cached payment records
 - notification state
 
-The chain remains the transaction source of truth, while PostgreSQL supports fast UI queries and admin workflows.
+For the MVP this is SQLite, kept dependency-light for local development and demos. The chain remains the transaction source of truth; the database supports fast UI queries and admin workflows and can be swapped for PostgreSQL as usage grows.
 
 ## Suggested Module Breakdown
 
@@ -73,16 +73,16 @@ contracts/
 
 ## Request Flow
 
-1. A school registers and creates a student roster with term fee targets.
-2. EduPay creates a dedicated Stellar wallet (fee wallet) for each student.
-3. A parent links to their child's profile using a unique student code.
-4. The parent pays any amount, anytime — ₦500 today, ₦5,000 next week — via USDC or XLM on Stellar.
+1. An institution registers and creates a roster with fee targets.
+2. EduPay creates a dedicated Stellar wallet (fee wallet) for each student or participant.
+3. A parent or payer links to the relevant profile using a unique code.
+4. The payer pays any amount, anytime — a little today, more next week — via USDC or XLM on Stellar.
 5. Horizon API streams the transaction to the backend in real time.
 6. EduPay updates the running paid amount, outstanding balance, and payment history automatically.
-7. When the balance reaches the term fee, the student's status auto-clears — no staff input required.
-8. Both parent and school see the same live balance: total paid, amount remaining, full payment history.
+7. When the balance reaches the fee target, the record auto-clears — no staff input required.
+8. Both payer and institution see the same live balance: total paid, amount remaining, full payment history.
 
-**No manual reconciliation. No disputes. No child sent home over a payment that was already made.**
+**No manual reconciliation. No disputes. No one turned away over a payment that was already made.**
 
 ## MVP Boundaries
 
@@ -96,10 +96,10 @@ The next implementation wave should prioritize:
 - Auto-clearance logic
 
 Post-MVP additions:
-- SMS notifications via Termii/Africa's Talking
-- Naira on-ramp integration (local payment gateway → USDC)
+- Payment notifications (SMS/email)
+- Local-currency on-ramp integrations (local payment gateways → USDC)
 - Multi-term history and reports
-- School fee receipt PDF generation
+- Fee receipt PDF generation
 
 The current repo setup intentionally stops short of backend implementation so the product story, repo structure, and frontend presentation can be reviewed and deployed first.
 
