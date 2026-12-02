@@ -6,4 +6,9 @@ dist/
 !.env.example
 coverage/
 *.log
+backend/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 

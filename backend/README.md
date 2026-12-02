@@ -38,6 +38,14 @@ returns `{ "status": "ok" }`.
 ```
 backend/
 ├── src/
+│   ├── db/
+│   │   ├── client.ts             # SQLite connection + schema setup
+│   │   └── schema.ts             # Table definitions
+│   ├── models/
+│   │   ├── schools.ts            # School records
+│   │   ├── students.ts           # Student roster, fee targets, student codes
+│   │   ├── parentLinks.ts        # Parent/payer-to-student links
+│   │   └── payments.ts           # Cached payment records
 │   ├── stellar/
 │   │   ├── accountCreation.ts    # Create student fee wallets
 │   │   ├── horizonListener.ts    # Stream payment events
@@ -48,6 +56,9 @@ backend/
 │       ├── payments.ts           # Payment history and balance queries
 │       └── parents.ts            # Parent/payer linking and portal access
 ```
+
+The data layer (`db/`, `models/`) is implemented; `stellar/` and `routes/`
+are still being built out.
 
 ## Why Stellar
 
