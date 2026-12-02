@@ -1,6 +1,20 @@
 # Backend
 
-This folder is reserved for the EduPay Node.js API.
+The EduPay Node.js API. Currently a running scaffold with a health check
+endpoint — the Stellar integration and roster/payment routes below are
+being built out incrementally.
+
+## Running locally
+
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+The server starts on `http://localhost:4000` by default; `GET /health`
+returns `{ "status": "ok" }`.
 
 ## Planned Responsibilities
 
