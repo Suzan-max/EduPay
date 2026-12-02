@@ -6,24 +6,24 @@ export const stats = [
 
 export const features = [
   {
-    title: "Student Fee Wallet",
+    title: "Fee Wallet",
     description:
       "Each student has a dedicated Stellar account. All payments flow to it. The payment history is tied to the student, not the app.",
   },
   {
     title: "Partial Payments",
     description:
-      "Parents send any amount at any time — ₦500 today, ₦5,000 next week. Every transaction is recorded on-chain with timestamps.",
+      "Payers send any amount at any time — a little today, more next week. Every transaction is recorded on-chain with timestamps.",
   },
   {
     title: "Live Balance Dashboard",
     description:
-      "Both parent and school see the same real-time balance. No disputes possible. The ledger is the receipt.",
+      "Both payer and institution see the same real-time balance. No disputes possible. The ledger is the receipt.",
   },
   {
     title: "Auto-Clearance",
     description:
-      "When the term fee is complete, the student's status updates automatically. No manual reconciliation needed.",
+      "When the fee target is reached, the student's status updates automatically. No manual reconciliation needed.",
   },
   {
     title: "Why Stellar",
@@ -38,24 +38,24 @@ export const features = [
 ];
 
 export const steps = [
-  "School registers and creates a student roster with term fee targets.",
-  "Parent links to their child's profile with a unique student code.",
-  "Parent pays any amount, anytime — ₦500 today, ₦5,000 next week — via USDC or XLM on Stellar.",
-  "Horizon API streams the transaction. School dashboard updates in real time.",
-  "Balance reaches term fee? Student status auto-clears. No staff input required.",
+  "Institution registers and creates a roster with fee targets.",
+  "Parent or payer links to their profile with a unique code.",
+  "Payer pays any amount, anytime — a little today, more next week — via USDC or XLM on Stellar.",
+  "Horizon API streams the transaction. Institution dashboard updates in real time.",
+  "Balance reaches fee target? Student status auto-clears. No staff input required.",
 ];
 
 export const pillars = [
   {
-    title: "For parents",
-    body: "You've paid ₦45,000 of ₦75,000 this term. See exactly how much has been paid, how much is left, and when the latest payment landed. No disputes.",
+    title: "For payers",
+    body: "You've paid 600 of 1,000 USDC this term. See exactly how much has been paid, how much is left, and when the latest payment landed. No disputes.",
   },
   {
-    title: "For schools",
-    body: "38 of 120 students are fully cleared. Replace bursar notebooks and scattered WhatsApp alerts with a single transparent payment ledger per student.",
+    title: "For institutions",
+    body: "38 of 120 students are fully cleared. Replace paper ledgers and scattered chat-thread alerts with a single transparent payment record per student.",
   },
   {
     title: "For students",
-    body: "No child should be sent home over a payment that was already made. Fewer payment disputes means fewer days sitting at home while adults argue.",
+    body: "No one should be turned away over a payment that was already made. Fewer payment disputes means fewer days lost to adults arguing over what was paid.",
   },
 ];

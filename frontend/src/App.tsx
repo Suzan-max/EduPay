@@ -10,7 +10,7 @@ function App() {
             <span className="brand-mark">E</span>
             <div>
               <strong>EduPay</strong>
-              <p>School fee transparency on Stellar</p>
+              <p>Fee payment transparency on Stellar</p>
             </div>
           </div>
           <a className="nav-link" href="#architecture">
@@ -20,11 +20,11 @@ function App() {
 
         <div className="hero-grid">
           <section className="hero-copy">
-            <span className="eyebrow">Transparent school fee payments on Stellar</span>
-            <h1>Because no child should be sent home over a payment that was already made.</h1>
+            <span className="eyebrow">Transparent installment-based fee payments on Stellar</span>
+            <h1>Because no one should be turned away over a payment that was already made.</h1>
             <p className="hero-text">
-              EduPay turns every school fee payment into an on-chain Stellar transaction — 
-              permanent, timestamped, and visible to both parent and school in real time. 
+              EduPay turns every fee payment into an on-chain Stellar transaction —
+              permanent, timestamped, and visible to both payer and institution in real time.
               No manual reconciliation. No disputes.
             </p>
 
@@ -61,7 +61,7 @@ function App() {
                   <div className="board-header">
                     <div>
                       <span>Student account</span>
-                      <h3>Precious A.</h3>
+                      <h3>J. Okafor</h3>
                     </div>
                     <strong>Partially paid</strong>
                   </div>
@@ -69,15 +69,15 @@ function App() {
                   <div className="board-balance">
                     <div>
                       <span>Total fee</span>
-                      <strong>N75,000</strong>
+                      <strong>1,000 USDC</strong>
                     </div>
                     <div>
                       <span>Paid so far</span>
-                      <strong>N45,000</strong>
+                      <strong>600 USDC</strong>
                     </div>
                     <div>
                       <span>Outstanding</span>
-                      <strong>N30,000</strong>
+                      <strong>400 USDC</strong>
                     </div>
                   </div>
 
@@ -101,15 +101,15 @@ function App() {
                   <div className="board-list">
                     <div>
                       <span>Apr 02</span>
-                      <p>N20,000 received</p>
+                      <p>250 USDC received</p>
                     </div>
                     <div>
                       <span>Mar 19</span>
-                      <p>N15,000 received</p>
+                      <p>200 USDC received</p>
                     </div>
                     <div>
                       <span>Mar 04</span>
-                      <p>N10,000 received</p>
+                      <p>150 USDC received</p>
                     </div>
                   </div>
                 </div>
@@ -124,29 +124,29 @@ function App() {
           <SectionTitle
             eyebrow="Problem"
             title="There is no shared source of truth."
-            intro="Parents pay in installments through relatives, mobile transfers, or cash. Schools track this in notebooks. Records get lost. Children get sent home over payments already made."
+            intro="Payers send installments through relatives, mobile transfers, or cash. Institutions track this by hand — a notebook, a spreadsheet, a chat thread. Records get lost. People get turned away over payments already made."
           />
 
           <div className="problem-layout">
             <article className="story-card">
-              <h3>Parents rarely pay all at once</h3>
+              <h3>Payers rarely pay all at once</h3>
               <p>
-                A parent scrapes together ₦15,000 through an aunt, then ₦10,000 via mobile transfer. 
-                The system that tracks these installments is a bursar's notebook, a WhatsApp thread, or nothing at all.
+                A parent sends part of the fee through a relative, then the rest via mobile transfer weeks later.
+                The system that tracks these installments is a paper ledger, a chat thread, or nothing at all.
               </p>
             </article>
             <article className="story-card">
               <h3>Existing solutions don't work</h3>
               <p>
-                Banks have records on the parent's side only. School software requires manual entry. 
-                WhatsApp confirmations get deleted. Paper receipts get lost.
+                Banks have records on the payer's side only. Admin software requires manual entry.
+                Chat confirmations get deleted. Paper receipts get lost.
               </p>
             </article>
             <article className="story-card emphasis-card">
               <h3>The cost of confusion is real</h3>
               <p>
-                When records are inconsistent, disputes become a family problem and a school operations problem. 
-                Children sit at home for days while adults argue over what was paid.
+                When records are inconsistent, disputes become a personal problem and an institutional operations problem.
+                Students lose days while adults argue over what was paid.
               </p>
             </article>
           </div>
@@ -156,7 +156,7 @@ function App() {
           <SectionTitle
             eyebrow="Solution"
             title="A payment record that both sides see, neither side can alter."
-            intro="EduPay uses Stellar to create a transparent ledger replacing the bursar's notebook. Every payment is permanent, timestamped, and visible in real time."
+            intro="EduPay uses Stellar to create a transparent ledger replacing the paper notebook. Every payment is permanent, timestamped, and visible in real time."
           />
 
           <div className="feature-grid">
@@ -173,7 +173,7 @@ function App() {
           <SectionTitle
             eyebrow="How it works"
             title="Horizon API streams transactions. Balances update automatically."
-            intro="Each student's fee wallet is a Stellar account. EduPay listens to the event stream and updates balances — no staff input required."
+            intro="Each student's fee wallet is a Stellar account. EduPay listens to the event stream and updates balances automatically — no staff input required."
           />
 
           <div className="flow-grid">
@@ -190,7 +190,7 @@ function App() {
           <SectionTitle
             eyebrow="Why this matters"
             title="The blockchain is the backend. The value is the transparency."
-            intro="EduPay doesn't ask anyone to understand blockchain. Parents just see their balance. Schools just see clearance status. The transparency is what matters."
+            intro="EduPay doesn't ask anyone to understand blockchain. Payers just see their balance. Institutions just see clearance status. The transparency is what matters."
           />
 
           <div className="pillar-grid">
