@@ -107,7 +107,8 @@ edupay/
 
 - [x] Project concept and architecture
 - [x] Landing page
-- [ ] Student/participant fee wallet creation (Stellar testnet)
+- [x] SQLite data layer (schools, students, parent links, payments)
+- [x] Student/participant fee wallet creation (Stellar testnet)
 - [ ] Payment flow via Stellar SDK
 - [ ] Horizon payment stream listener
 - [ ] Payer portal UI
