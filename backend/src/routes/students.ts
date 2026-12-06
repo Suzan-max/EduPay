@@ -7,6 +7,7 @@ import {
   listStudentsBySchool,
 } from "../models/students.js";
 import { getTotalPaid } from "../models/payments.js";
+import { createFeeWallet } from "../stellar/accountCreation.js";
 
 export const studentsRouter = Router();
 
@@ -40,6 +41,28 @@ studentsRouter.get("/schools/:schoolId/students", (req, res) => {
     return res.status(404).json({ error: "school not found" });
   }
   res.json(listStudentsBySchool(school.id).map(withBalance));
+});
+
+studentsRouter.post("/students/:id/wallet", async (req, res) => {
+  const student = getStudentById(req.params.id);
+  if (!student) {
+    return res.status(404).json({ error: "student not found" });
+  }
+  if (student.stellar_public_key) {
+    return res.status(409).json({ error: "student already has a fee wallet" });
+  }
+
+  try {
+    const wallet = await createFeeWallet(student.id);
+    // The secret key is returned once here and never stored — see
+    // stellar/accountCreation.ts for why.
+    res.status(201).json(wallet);
+  } catch (err) {
+    res.status(502).json({
+      error: "failed to create Stellar wallet",
+      detail: err instanceof Error ? err.message : String(err),
+    });
+  }
 });
 
 studentsRouter.get("/students/code/:code", (req, res) => {

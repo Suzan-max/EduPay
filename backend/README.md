@@ -57,10 +57,12 @@ backend/
 │       └── parents.ts            # Parent/payer linking and portal access
 ```
 
-The data layer (`db/`, `models/`), Stellar testnet account creation
-(`stellar/accountCreation.ts`), and the core REST routes (schools,
-students, parent/payer linking) are implemented; payment submission and
-the Horizon listener are still being built out.
+The data layer (`db/`, `models/`), Stellar testnet account creation,
+core REST routes (schools, students, parent/payer linking), and the
+payment submission flow are implemented and verified against live
+testnet. The Horizon payment stream listener is still being built out
+(payments are currently recorded at submission time, not watched for
+independently).
 
 ## Why Stellar
 
