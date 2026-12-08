@@ -84,6 +84,12 @@ a:hover {
   gap: 0.9rem;
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
 .brand-mark {
   display: inline-grid;
   place-items: center;
@@ -505,4 +511,44 @@ a:hover {
   .content-section {
     padding-top: 3rem;
   }
+}
+
+.live-demo-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  box-shadow: var(--shadow);
+  border-radius: 1.5rem;
+  padding: 1.6rem;
+  max-width: 560px;
+  margin: 2rem auto 0;
+}
+
+.live-demo-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.live-demo-copy {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.live-demo-copy code {
+  color: var(--text);
+  font-family: ui-monospace, monospace;
+}
+
+.live-demo-copy a {
+  color: var(--blue);
+}
+
+.live-demo-cleared {
+  color: #8fe8bb;
+  font-weight: 700;
+}
+
+.live-demo-error {
+  margin-top: 1rem;
+  color: #ffb4b4;
+  font-size: 0.88rem;
 }

@@ -1,4 +1,5 @@
 import { SectionTitle } from "./components/SectionTitle";
+import { LiveDemo } from "./components/LiveDemo";
 import { features, pillars, stats, steps } from "./data/content";
 
 function App() {
@@ -13,9 +14,14 @@ function App() {
               <p>Fee payment transparency on Stellar</p>
             </div>
           </div>
-          <a className="nav-link" href="#architecture">
-            How it works
-          </a>
+          <div className="nav-links">
+            <a className="nav-link" href="#architecture">
+              How it works
+            </a>
+            <a className="nav-link" href="#demo">
+              Try the live demo
+            </a>
+          </div>
         </nav>
 
         <div className="hero-grid">
@@ -184,6 +190,15 @@ function App() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="content-section" id="demo">
+          <SectionTitle
+            eyebrow="Try it"
+            title="This isn't a mockup — it's a real testnet wallet."
+            intro="Spin up a student fee wallet on Stellar's testnet and send it a real on-chain payment, right from this page."
+          />
+          <LiveDemo />
         </section>
 
         <section className="content-section alt-section">

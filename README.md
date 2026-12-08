@@ -111,10 +111,10 @@ edupay/
 - [x] Student/participant fee wallet creation (Stellar testnet)
 - [x] Payment flow via Stellar SDK
 - [x] Horizon payment stream listener
+- [x] Auto-clearance logic
+- [x] Testnet end-to-end demo (live on the landing page)
 - [ ] Payer portal UI
 - [ ] Institution admin dashboard
-- [ ] Auto-clearance logic
-- [ ] Testnet end-to-end demo
 - [ ] Local-currency on-ramp integrations
 - [ ] Payment notifications (SMS/email)
 
@@ -126,10 +126,14 @@ See [architecture.md](./architecture.md) for the full technical breakdown and [d
 
 ```bash
 npm install
-npm run dev
+npm run dev        # landing page, including the live testnet demo
+npm run dev:api    # backend API the live demo talks to
 ```
 
 The landing page lives in `frontend/` and is deployable as a static frontend.
+Its "Try it" section creates a real Stellar testnet wallet and sends it a
+live payment — run `npm run dev:api` alongside `npm run dev` to try it
+locally; see [backend/README.md](./backend/README.md) for backend setup.
 
 ---
 
