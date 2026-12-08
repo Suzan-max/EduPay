@@ -110,7 +110,7 @@ edupay/
 - [x] SQLite data layer (schools, students, parent links, payments)
 - [x] Student/participant fee wallet creation (Stellar testnet)
 - [x] Payment flow via Stellar SDK
-- [ ] Horizon payment stream listener
+- [x] Horizon payment stream listener
 - [ ] Payer portal UI
 - [ ] Institution admin dashboard
 - [ ] Auto-clearance logic

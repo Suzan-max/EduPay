@@ -58,11 +58,11 @@ backend/
 ```
 
 The data layer (`db/`, `models/`), Stellar testnet account creation,
-core REST routes (schools, students, parent/payer linking), and the
-payment submission flow are implemented and verified against live
-testnet. The Horizon payment stream listener is still being built out
-(payments are currently recorded at submission time, not watched for
-independently).
+core REST routes (schools, students, parent/payer linking), the
+payment submission flow, and the Horizon payment stream listener are
+all implemented and verified against live testnet — including a
+payment submitted completely outside of this API, picked up by the
+listener on its own.
 
 ## Why Stellar
 

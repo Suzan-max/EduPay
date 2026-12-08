@@ -1,10 +1,7 @@
 import { Router } from "express";
-import {
-  getStudentByCode,
-  getStudentById,
-  setCleared,
-} from "../models/students.js";
-import { getPaymentsByStudent, getTotalPaid, recordPayment } from "../models/payments.js";
+import { getStudentByCode, getStudentById } from "../models/students.js";
+import { getPaymentsByStudent } from "../models/payments.js";
+import { ingestPayment } from "../services/clearance.js";
 import { submitPayment } from "../stellar/sdkHelpers.js";
 
 export const paymentsRouter = Router();
@@ -41,25 +38,17 @@ paymentsRouter.post("/students/code/:code/payments", async (req, res) => {
     });
   }
 
-  recordPayment({
+  const result = ingestPayment({
     studentId: student.id,
     stellarTransactionHash: submission.hash,
     amount: amountNumber,
     assetCode: "XLM",
   });
 
-  const totalPaid = getTotalPaid(student.id);
-  const cleared = totalPaid >= student.fee_target;
-  if (cleared && !student.cleared) {
-    setCleared(student.id, true);
-  }
-
   res.status(201).json({
     stellarTransactionHash: submission.hash,
     amount: amountNumber,
-    totalPaid,
-    outstanding: Math.max(student.fee_target - totalPaid, 0),
-    cleared,
+    ...result,
   });
 });
 

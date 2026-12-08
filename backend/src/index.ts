@@ -4,6 +4,8 @@ import { schoolsRouter } from "./routes/schools.js";
 import { studentsRouter } from "./routes/students.js";
 import { parentsRouter } from "./routes/parents.js";
 import { paymentsRouter } from "./routes/payments.js";
+import { listStudentsWithWallet } from "./models/students.js";
+import { watchStudentWallet } from "./stellar/horizonListener.js";
 
 const app = express();
 
@@ -17,6 +19,12 @@ app.use("/schools", schoolsRouter);
 app.use("/", studentsRouter);
 app.use("/", parentsRouter);
 app.use("/", paymentsRouter);
+
+for (const student of listStudentsWithWallet()) {
+  if (student.stellar_public_key) {
+    watchStudentWallet(student.id, student.stellar_public_key);
+  }
+}
 
 app.listen(env.port, () => {
   console.log(`EduPay API listening on port ${env.port}`);

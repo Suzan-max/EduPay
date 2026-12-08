@@ -48,6 +48,12 @@ export function listStudentsBySchool(schoolId: string): Student[] {
     .all(schoolId) as Student[];
 }
 
+export function listStudentsWithWallet(): Student[] {
+  return db
+    .prepare("SELECT * FROM students WHERE stellar_public_key IS NOT NULL")
+    .all() as Student[];
+}
+
 export function setStellarPublicKey(id: string, publicKey: string): void {
   db.prepare("UPDATE students SET stellar_public_key = ? WHERE id = ?").run(
     publicKey,

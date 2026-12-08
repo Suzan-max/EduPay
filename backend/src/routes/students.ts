@@ -8,6 +8,7 @@ import {
 } from "../models/students.js";
 import { getTotalPaid } from "../models/payments.js";
 import { createFeeWallet } from "../stellar/accountCreation.js";
+import { watchStudentWallet } from "../stellar/horizonListener.js";
 
 export const studentsRouter = Router();
 
@@ -54,6 +55,7 @@ studentsRouter.post("/students/:id/wallet", async (req, res) => {
 
   try {
     const wallet = await createFeeWallet(student.id);
+    watchStudentWallet(student.id, wallet.publicKey);
     // The secret key is returned once here and never stored — see
     // stellar/accountCreation.ts for why.
     res.status(201).json(wallet);
