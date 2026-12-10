@@ -16,6 +16,17 @@ npm run dev
 The server starts on `http://localhost:4000` by default; `GET /health`
 returns `{ "status": "ok" }`.
 
+## Testing
+
+```bash
+npm test               # unit tests (in-memory SQLite, no network)
+npm run test:integration  # hits live Stellar testnet (slower)
+```
+
+Unit tests cover the data layer and the balance/clearance logic in
+`services/clearance.ts`. The integration test funds a real testnet
+account via Friendbot and confirms it on-chain through Horizon.
+
 ## Planned Responsibilities
 
 - **Institution onboarding**: Registration and student/participant roster management
