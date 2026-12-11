@@ -1,5 +1,7 @@
 # EduPay 🎓
 
+[![CI](https://github.com/Suzan-max/EduPay/actions/workflows/ci.yml/badge.svg)](https://github.com/Suzan-max/EduPay/actions/workflows/ci.yml)
+
 **Transparent, installment-based fee payments on Stellar — because no one should be turned away over a payment that was already made.**
 
 ---
