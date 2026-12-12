@@ -90,15 +90,18 @@ Each fee wallet is a Stellar account created by EduPay. The receiving institutio
 ```
 edupay/
 ├── contracts/          # Optional Soroban contracts (fee lock logic)
-├── frontend/           # React app — payer portal + institution admin panel
+├── frontend/           # React app — landing page with a live testnet demo
 │   └── src/
 │       ├── components/
 │       ├── data/
 │       └── styles/
 ├── backend/            # Node.js API — Stellar account management + event listening
 │   └── src/
-│       ├── stellar/    # Horizon integration, account creation, payment watching
-│       └── routes/     # REST API for frontend
+│       ├── db/         # SQLite connection + schema
+│       ├── models/      # Schools, students, parent links, payments
+│       ├── services/    # Shared balance/clearance logic
+│       ├── stellar/     # Horizon integration, account creation, payment watching
+│       └── routes/      # REST API for the frontend
 ├── docs/               # Architecture notes, setup guide
 └── README.md
 ```
@@ -135,7 +138,8 @@ npm run dev:api    # backend API the live demo talks to
 The landing page lives in `frontend/` and is deployable as a static frontend.
 Its "Try it" section creates a real Stellar testnet wallet and sends it a
 live payment — run `npm run dev:api` alongside `npm run dev` to try it
-locally; see [backend/README.md](./backend/README.md) for backend setup.
+locally; see [backend/README.md](./backend/README.md) for backend setup,
+environment variables, and how to run its test suite.
 
 ---
 

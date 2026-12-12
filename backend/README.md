@@ -1,8 +1,8 @@
 # Backend
 
-The EduPay Node.js API. Currently a running scaffold with a health check
-endpoint — the Stellar integration and roster/payment routes below are
-being built out incrementally.
+The EduPay Node.js API: Stellar testnet integration, a SQLite data layer,
+and the REST routes the frontend's live demo runs against. All verified
+against live Stellar testnet.
 
 ## Running locally
 
@@ -27,7 +27,7 @@ Unit tests cover the data layer and the balance/clearance logic in
 `services/clearance.ts`. The integration test funds a real testnet
 account via Friendbot and confirms it on-chain through Horizon.
 
-## Planned Responsibilities
+## Responsibilities
 
 - **Institution onboarding**: Registration and student/participant roster management
 - **Payer linking**: Unique student code generation and parent/payer-to-student mapping
@@ -35,7 +35,8 @@ account via Friendbot and confirms it on-chain through Horizon.
 - **Horizon payment stream handling**: Listen to Stellar's event stream for real-time payment updates
 - **Balance reconciliation**: Automatically aggregate payments and update student balances
 - **Auto-clearance logic**: Update student status when the fee target reaches 100%
-- **Notification triggers**: Alerts for payment confirmations and clearance status
+
+Not yet built: notification triggers (SMS/email alerts on payment and clearance).
 
 ## Tech Stack
 
@@ -57,23 +58,23 @@ backend/
 │   │   ├── students.ts           # Student roster, fee targets, student codes
 │   │   ├── parentLinks.ts        # Parent/payer-to-student links
 │   │   └── payments.ts           # Cached payment records
+│   ├── services/
+│   │   └── clearance.ts          # Shared record-payment + auto-clear logic
 │   ├── stellar/
 │   │   ├── accountCreation.ts    # Create student fee wallets
 │   │   ├── horizonListener.ts    # Stream payment events
 │   │   └── sdkHelpers.ts         # Stellar SDK utilities
 │   └── routes/
 │       ├── schools.ts            # Institution registration and management
-│       ├── students.ts           # Student roster and fee configuration
-│       ├── payments.ts           # Payment history and balance queries
-│       └── parents.ts            # Parent/payer linking and portal access
+│       ├── students.ts           # Student roster, fee config, wallet creation
+│       ├── payments.ts           # Payment submission and history
+│       ├── parents.ts            # Parent/payer linking
+│       └── demo.ts               # One-call setup + demo payment for the landing page
 ```
 
-The data layer (`db/`, `models/`), Stellar testnet account creation,
-core REST routes (schools, students, parent/payer linking), the
-payment submission flow, and the Horizon payment stream listener are
-all implemented and verified against live testnet — including a
-payment submitted completely outside of this API, picked up by the
-listener on its own.
+Everything above is implemented and verified against live testnet —
+including a payment submitted completely outside of this API, which the
+Horizon listener picked up on its own.
 
 ## Why Stellar
 
@@ -83,13 +84,12 @@ listener on its own.
 - **USDC on Stellar** — stable balance without local currency volatility
 - **Account model** — each student gets a dedicated Stellar account as their fee wallet
 
-## Implementation Priority
+## What's Next
 
-1. Student fee wallet creation (Stellar account per student)
-2. Horizon payment stream listener (real-time balance updates)
-3. Payer payment flow via Stellar SDK
-4. Auto-clearance logic
-5. REST API for frontend integration
+- A persistent, authenticated payer portal (today's demo creates a
+  throwaway student per visit, not a real per-user account)
+- An institution admin dashboard UI on top of the existing REST API
+- Notification triggers (SMS/email)
 
 ---
 

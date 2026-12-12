@@ -10,16 +10,17 @@ EduPay creates a payment record that both sides see, neither side can alter, and
 
 ### 1. Frontend
 
-The frontend is a React + TypeScript application with two near-term surfaces:
+The frontend is a React + TypeScript landing page. Its "Try it" section is a
+real, working demo — not a mockup — that creates a live Stellar testnet fee
+wallet and submits a real on-chain payment to it, polling the backend for the
+live balance. Two further surfaces are still ahead of it:
 
-- a parent portal for balances, recent payments, and payment prompts
-- a school dashboard for roster management, fee configuration, and clearance tracking
-
-For this setup phase, the frontend ships a landing page that introduces the product and prepares the repo for future authenticated flows.
+- a parent/payer portal for balances, recent payments, and payment prompts
+- an institution dashboard for roster management, fee configuration, and clearance tracking
 
 ### 2. Backend API
 
-The backend will be a Node.js service responsible for:
+The backend is a Node.js (Express + TypeScript) service responsible for:
 
 - school onboarding and student roster management
 - unique student code generation and parent linking
@@ -27,6 +28,10 @@ The backend will be a Node.js service responsible for:
 - listening to Horizon payment events
 - syncing off-chain metadata and computed balances to the database
 - exposing REST endpoints for the frontend
+
+All of the above is implemented and verified against live Stellar testnet —
+see [backend/README.md](./backend/README.md) for the full endpoint list and
+how to run it.
 
 ### 3. Stellar Integration
 
@@ -53,18 +58,22 @@ The database stores application metadata that should not live on-chain:
 
 For the MVP this is SQLite, kept dependency-light for local development and demos. The chain remains the transaction source of truth; the database supports fast UI queries and admin workflows and can be swapped for PostgreSQL as usage grows.
 
-## Suggested Module Breakdown
+## Module Breakdown
 
 ```text
 frontend/
   src/
-    components/      Shared UI sections
-    data/            Landing page and demo content
+    components/      Shared UI sections, including the live demo widget
+    data/            Landing page content
     styles/          Global theme and layout styles
 
 backend/
   src/
-    routes/          REST endpoints for schools, students, payments
+    db/              SQLite connection + schema
+    models/          Schools, students, parent links, payments
+    services/        Shared balance/clearance logic (used by both the
+                      payment route and the Horizon listener)
+    routes/          REST endpoints for schools, students, payments, demo
     stellar/         Wallet creation, Horizon streaming, SDK helpers
 
 contracts/
@@ -84,22 +93,25 @@ contracts/
 
 **No manual reconciliation. No disputes. No one turned away over a payment that was already made.**
 
-## MVP Boundaries
+## MVP Status
 
-The next implementation wave should prioritize:
+Implemented and verified against live Stellar testnet:
 
 - Student fee wallet creation (Stellar account per student)
-- Parent payment flow via Stellar SDK
-- Horizon payment stream listener (real-time balance updates)
-- Parent portal UI (balance + payment history)
-- School admin dashboard (roster + clearance status)
+- Payer payment flow via Stellar SDK
+- Horizon payment stream listener (real-time balance updates, independent of the payment route)
 - Auto-clearance logic
+- A live, interactive testnet demo on the landing page
+- Automated tests (unit + one testnet integration test) and CI
+
+Still ahead:
+
+- Parent/payer portal UI (balance + payment history, beyond the one-off demo)
+- Institution admin dashboard (roster + clearance status)
 
 Post-MVP additions:
 - Payment notifications (SMS/email)
 - Local-currency on-ramp integrations (local payment gateways → USDC)
 - Multi-term history and reports
 - Fee receipt PDF generation
-
-The current repo setup intentionally stops short of backend implementation so the product story, repo structure, and frontend presentation can be reviewed and deployed first.
 

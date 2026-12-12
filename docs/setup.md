@@ -2,21 +2,23 @@
 
 ## What is included
 
-- Root workspace configuration for the frontend app
-- `frontend/` Vite + React + TypeScript landing page
-- Placeholder backend and contracts directories
-- Architecture documentation for future implementation
-- Complete project structure for an installment-based fee payment app on Stellar
+- `frontend/` Vite + React + TypeScript landing page, including a live
+  interactive Stellar testnet demo (not a mockup)
+- `backend/` a working Node.js + TypeScript API: SQLite data layer, Stellar
+  testnet account creation, REST routes, payment submission, and a Horizon
+  payment stream listener
+- Automated tests (`backend/`: unit tests + one testnet integration test)
+  and a CI workflow that runs on every push/PR
+- `contracts/` reserved for optional future Soroban work (not needed for
+  the current MVP — see [contracts/README.md](../contracts/README.md))
 
 ## What is not implemented yet
 
-- Student fee wallet creation (Stellar accounts)
-- Payer payment flow via Stellar SDK
-- Horizon payment stream listener
-- Authentication and parent/payer linking
-- Institution dashboard business logic
-- Database schema and setup
-- Auto-clearance logic
+- A full authenticated parent/payer portal (today there's a one-off live
+  demo, not persistent per-user accounts)
+- A full institution admin dashboard (roster + clearance UI beyond the API)
+- Local-currency on-ramp integrations
+- Payment notifications (SMS/email)
 
 ## Current Status
 
@@ -24,11 +26,9 @@ The landing page is fully functional and ready to deploy. It communicates the co
 
 **"Because no one should be turned away over a payment that was already made."**
 
-The frontend demonstrates the product vision with a live dashboard mockup showing:
-- Student payment progress (60% paid)
-- Real-time balance tracking
-- Payment history synced from Stellar
-- Clear visual indicators for clearance status
+Its "Try it" section is a real, working demo: it creates an actual funded
+Stellar testnet wallet through the backend API and lets a visitor send it a
+real on-chain payment, with the balance and clearance status updating live.
 
 ## Deployment
 
@@ -39,15 +39,19 @@ npm install
 npm run build
 ```
 
-The build output will be in `frontend/dist/`.
+The build output will be in `frontend/dist/`. Set `VITE_API_URL` at build
+time to point the deployed landing page at a reachable backend if you want
+the live demo to work in production — see [frontend/.env.example](../frontend/.env.example).
+
+The backend can run anywhere Node.js runs; see [backend/README.md](../backend/README.md)
+for its environment variables and run instructions.
 
 ## Next Steps
 
-1. **Backend Setup**: Implement Node.js API with Stellar SDK integration
-2. **Stellar Integration**: Create fee wallets and set up Horizon event streaming
-3. **Payer Portal**: Build authenticated payer view with real payment functionality
-4. **Institution Dashboard**: Implement roster management and clearance tracking
-5. **Testing**: End-to-end demo on Stellar testnet
+1. **Payer Portal**: Build an authenticated payer view with persistent accounts, not just the one-off demo
+2. **Institution Dashboard**: Build a UI for roster management and clearance tracking on top of the existing REST API
+3. **Local-currency on-ramp**: Integrate a local payment gateway → USDC
+4. **Notifications**: SMS/email alerts on payment and clearance
 
 ## Target Users
 
